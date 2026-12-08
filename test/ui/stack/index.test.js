@@ -113,3 +113,14 @@ test('supports numeric "margin" prop', async () => {
   let html = template({ margin: 20 })
   assert(html.includes("margin:20px"))
 })
+
+test('supports "gap" prop with css units', async () => {
+  const { template } = await compile(__dirname)
+  assert(template({ gap: "1" }).includes("gap:1px"))
+  assert(template({ gap: "1px" }).includes("gap:1px"))
+  assert(template({ gap: "1rem" }).includes("gap:1rem"))
+  assert(template({ gap: "1em" }).includes("gap:1em"))
+  assert(template({ gap: "2vh" }).includes("gap:2vh"))
+  assert(template({ gap: "1.5" }).includes("gap:1.5px"))
+  assert(template({ gap: 0 }).includes("gap:0px"))
+})

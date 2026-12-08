@@ -1,11 +1,13 @@
+const NUMERIC = /^-?(\d+\.?\d*|\.\d+)$/
+
 /**
- * Converts string numbers to integers
+ * Converts string numbers to numbers
  * @param {string|number} value - The value to convert
- * @returns {number|string} - Integer if string is numeric, otherwise original value
+ * @returns {number|string} - Number if string is numeric, otherwise original value
  */
 function toNumber(value) {
-  if (typeof value === "string" && /^\d+$/.test(value)) {
-    return parseInt(value, 10)
+  if (typeof value === "string" && NUMERIC.test(value)) {
+    return Number(value)
   }
   return value
 }
@@ -44,7 +46,7 @@ const GAP_MAP = {
 }
 
 function normalizeGap(gap) {
-  if (!gap) {
+  if (gap === undefined || gap === null || gap === "") {
     return "1rem"
   }
 

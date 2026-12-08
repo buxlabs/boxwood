@@ -119,3 +119,33 @@ test("normalizeFlex: returns other values as-is", () => {
   assert.strictEqual(normalizeFlex("center"), "center")
   assert.strictEqual(normalizeFlex(1), 1)
 })
+
+test("normalizeGap: keeps css units as they are", () => {
+  assert.strictEqual(normalizeGap("1px"), "1px")
+  assert.strictEqual(normalizeGap("1rem"), "1rem")
+  assert.strictEqual(normalizeGap("1em"), "1em")
+  assert.strictEqual(normalizeGap("2vh"), "2vh")
+  assert.strictEqual(normalizeGap("100%"), "100%")
+  assert.strictEqual(
+    normalizeGap("clamp(1rem, 2vw, 3rem)"),
+    "clamp(1rem, 2vw, 3rem)"
+  )
+})
+
+test("normalizeGap: converts unitless values to px", () => {
+  assert.strictEqual(normalizeGap("1"), "1px")
+  assert.strictEqual(normalizeGap(1), "1px")
+  assert.strictEqual(normalizeGap("1.5"), "1.5px")
+  assert.strictEqual(normalizeGap(".5"), "0.5px")
+})
+
+test("normalizeGap: converts zero to px instead of falling back", () => {
+  assert.strictEqual(normalizeGap(0), "0px")
+  assert.strictEqual(normalizeGap("0"), "0px")
+})
+
+test("normalizeGap: falls back to the default for missing values", () => {
+  assert.strictEqual(normalizeGap(undefined), "1rem")
+  assert.strictEqual(normalizeGap(null), "1rem")
+  assert.strictEqual(normalizeGap(""), "1rem")
+})

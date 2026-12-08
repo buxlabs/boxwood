@@ -54,3 +54,15 @@ test("toPixels: handles edge cases", () => {
   assert.strictEqual(toPixels(null), null)
   assert.strictEqual(toPixels(undefined), undefined)
 })
+
+test("toNumber: converts fractional and negative strings", () => {
+  assert.strictEqual(toNumber("1.5"), 1.5)
+  assert.strictEqual(toNumber(".5"), 0.5)
+  assert.strictEqual(toNumber("-8"), -8)
+})
+
+test("toPixels: converts fractional and negative strings", () => {
+  assert.strictEqual(toPixels("1.5"), "1.5px")
+  assert.strictEqual(toPixels(".5"), "0.5px")
+  assert.strictEqual(toPixels("-8"), "-8px")
+})
